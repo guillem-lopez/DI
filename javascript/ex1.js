@@ -36,3 +36,14 @@ function sumaUno (unElementoArray){
 } //hace lo mismo que la función flecha.
 
 
+const nombres = ['Manel', 'Guillem', 'Miguel'];
+const nuevo_array = nombres.map((unNombre, pos, nombres) => {
+    // què fer amb cada element
+}
+); 
+//Paréntesis: unNombre o como quiera llamarlo, pos y nombres son opcionales
+array.map((element, index, array) => {
+ // què fer amb cada element
+});
+
+
