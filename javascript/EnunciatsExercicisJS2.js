@@ -16,7 +16,7 @@ console.log(suma);
 let array2 = ['a', 1, 'b', 2, 'c', 3];
 const concat = array2.reduce((acc, pal) => {
     return acc + pal;
-}, "");
+}, ""); //"" Si das valor inicial (0, "", {}, [], etc.), entonces defines explícitamente qué tipo será el acumulador.
 console.log(concat);
 // a1b2c3
 
@@ -28,10 +28,11 @@ entonces defines explícitamente qué tipo será el acumulador.*/
 // A partir d'un array de dies, em torne un OBJECTE amb tants atributs com dies i la posició de cada dia
 // És a dir per a l'array ['dilluns', 'dimarts', 'dimecres'] 
 // torne un OBJECTE {dilluns:0, dimarts:1, dimecres:2}
+
 let dies = ['dilluns', 'dimarts', 'dimecres'];
 
-console.log(dies.reduce((nouObjecte, dia, pos) => {
-    nouObjecte[dia] = pos;
+console.log(dies.reduce((nouObjecte, dia, pos) => { //.reduce itera como un bucle.
+    nouObjecte[dia] = pos; //En cada iteración, hace
     return nouObjecte;
 }, {}));
 
@@ -54,7 +55,7 @@ console.log(dies.reduce((nouObjecte, dia, pos) => {
 //Que torne un array amb els noms de tots els components
 // [ 'Joan', 'Pep', 'Vicent Lloret', 'Ariadna', 'Guillem' ]
 let musics = [
-    { 'nom': 'Joan', 'instrument': 'vocal' },
+    { 'nom': 'Joan', 'instrument': 'vocal' }, //cada objeto he decidido llamarlo "unMusic"
     { 'nom': 'Pep', 'instrument': 'guitarra' },
     { 'nom': 'Vicent Lloret', 'instrument': 'guitarra' },
     { 'nom': 'Ariadna', 'instrument': 'bateria' },
@@ -123,7 +124,8 @@ const result = users.map(user => ({
 console.log(result);
 
 //o también...
-const contactInfo = users.map(({ email, website, phone }) => ({ email, website, phone })) //contruyes un objeto (el paréntesis va justo después del map) y coges los elementos que te interesan.
+const contactInfo = users.map(({ email, website, phone }) => ({ email, website, phone }))
+//contruyes un objeto (el paréntesis va justo después del map) y coges los elementos que te interesan.
 console.log(contactInfo);
 
 
@@ -191,30 +193,15 @@ let comandes = [
 
 // tornar un array anomenat llistat de comandes, on cada element siga un array d'objectes on
 // aparega només el client i el producte de la seua comanda.
-// Exemple:
+// Exemple
 
-//llistatDeComandes => [
-//    [
-//        { client: 'Manel Viel', productes: 'Taronges' },
-//        { client: 'Manel Viel', productes: 'Pomes' }
-//    ],
-//    [
-//        { client: 'Joan Mi', productes: 'Peres' },
-//         { client: 'Joan Mi', productes: 'Pomes' }
-//     ],
-//     [
-//         { client: 'Tomas Marin', productes: 'Freses' },
-//         { client: 'Tomas Marin', productes: 'Peres' },
-//         { client: 'Tomas Marin', productes: 'Platans' }
-//     ]
-// ]
-
-let llistatDeComandes = comandes.map((elem) => {
-    return comandes.productes.map((producto) => {
+const llistatDeComandes = comandes.map((comanda) => {
+    return comanda.productes.map((producte) => {
         return {
-            cliente: elem.client.nom,
-            productes: producto.nom
-        }
-    })
-})
+            client: comanda.client.nom,
+            producte: producte.nom
+        };
+    });
+});
 
+console.log(llistatDeComandes);

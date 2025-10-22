@@ -171,7 +171,7 @@ recibiría undefined y reduce fallaría*/
     address: 'Victor Plains Suite 879\n        90566-7771 Wisokyburgh'
     } */
 
-let llistaAmbAddress = () => {
+let llistaAmbAddress = () => { //creo una variable que contiene una función flecha. ; () son los parámetros de la función.
     return dadesUsuaris.reduce((acc, user) => {
         acc.push({
             id: user.id,
@@ -200,19 +200,20 @@ console.log(llistaAmbAddress());
 //[ { id: 2 }, { id: 5 } ]
 
 let empresesNoWebsite = dadesUsuaris.filter(({ website }) => (website === ""));
-console.log(empresesNoWebsite.map(({ id }) => ({ id })));
+// ({ website }) Esto es una forma abreviada de escribir: (usuario) => (usuario.website === "")
+console.log(empresesNoWebsite.map(({ id }) => ({ id }))); // Destructura el parámetro para obtener solo id
 
 
 
 //Crear una funció esWebsiteBuit(usuari) que donat un objecte usuari, em diga si la website esta buida o no
 
 const esWebsiteBuit = (usuari) => {
-    if (usuari.website.length === 0)
+    if (usuari.website.length === 0) //pongo 0 porque con "" sin booleano no me puede decir si es true o false.
         return true;
     else
         return false;
 }
-console.log(esWebsiteBuit(dadesUsuaris[4]));
+console.log(esWebsiteBuit(dadesUsuaris[4])); //4: significa “dame el quinto usuario del array”, xq empieza en 0.
 
 //Crear una funció tornaId(usuari) que donat un usuari em torne un objecte id
 function tornaId(usuari) {
